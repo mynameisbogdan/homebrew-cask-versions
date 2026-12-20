@@ -1,7 +1,7 @@
 class MiseBin < Formula
   desc "Polyglot runtime manager (asdf rust clone)"
   homepage "https://mise.jdx.dev/"
-  version "2026.12.0"
+  version "2026.12.14"
   license "MIT"
 
   livecheck do
@@ -14,12 +14,12 @@ class MiseBin < Formula
   on_macos do
     on_intel do
       url "https://github.com/jdx/mise/releases/download/v#{version}/mise-v#{version}-macos-x64.tar.xz"
-      sha256 "a9cd54471485ea942e44393e6e1e9867424365aeb1c8c6b0421ce3469ef1f8ce"
+      sha256 "6ba68e9027c821519e5dd8e121fb5d2728e2599468879716dedc412d84b4009c"
     end
 
     on_arm do
       url "https://github.com/jdx/mise/releases/download/v#{version}/mise-v#{version}-macos-arm64.tar.xz"
-      sha256 "7abd617b4e830d9d00fe431cc4268909c1894cc76ec554e503d72d561cc504dd"
+      sha256 "43af8ddb4450620876e2965ecb06439cd6a7e57a3a94f3dd364b75f62cd16fc6"
     end
   end
 

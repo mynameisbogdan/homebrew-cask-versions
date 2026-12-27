@@ -3,6 +3,8 @@ class MiseBin < Formula
   homepage "https://mise.jdx.dev/"
   version "2026.12.15"
   license "MIT"
+  url "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-x64.tar.xz"
+  sha256 "3a98d53601dab9159bf239267ee3d1272b93c33d3df3a093cb06d28a08b48e9c"
 
   livecheck do
     url :stable
@@ -10,18 +12,6 @@ class MiseBin < Formula
   end
 
   uses_from_macos "bzip2"
-
-  on_macos do
-    on_intel do
-      url "https://github.com/jdx/mise/releases/download/v#{version}/mise-v#{version}-macos-x64.tar.xz"
-      sha256 "3a98d53601dab9159bf239267ee3d1272b93c33d3df3a093cb06d28a08b48e9c"
-    end
-
-    on_arm do
-      url "https://github.com/jdx/mise/releases/download/v#{version}/mise-v#{version}-macos-arm64.tar.xz"
-      sha256 "5c8c0e6b89531d9fb071856aedc34980832691f290ca200fd3414e7d6a45f45f"
-    end
-  end
 
   conflicts_with "mise", because: "both install a 'mise' executable"
 

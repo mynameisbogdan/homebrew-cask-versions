@@ -3,8 +3,8 @@ class MiseBin < Formula
   homepage "https://mise.jdx.dev/"
   version "2026.12.15"
   license "MIT"
-  url "https://github.com/jdx/mise/releases/download/v2026.12.15/mise-v2026.12.15-macos-x64.tar.xz"
-  sha256 "3a98d53601dab9159bf239267ee3d1272b93c33d3df3a093cb06d28a08b48e9c"
+  url "https://github.com/jdx/mise/archive/refs/tags/v2026.12.20.tar.gz"
+  sha256 "d27e7108c47bc1070b2b67787b6d0bd131619948d1a1abb632e2a66cd668383e"
 
   livecheck do
     url :stable

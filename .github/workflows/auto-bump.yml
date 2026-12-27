@@ -1,0 +1,36 @@
+name: Auto bump
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "Casks/**"
+      - "Formula/**"
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+jobs:
+  bump-packages:
+    if: github.event.repository.fork == false
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Git
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@main
+
+      - name: Bump packages
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+        run: |
+          echo "Bumping packages in tap: $GITHUB_REPOSITORY"
+          # brew bump --no-fork --open-pr --casks --tap=$GITHUB_REPOSITORY
+          brew bump --no-fork --open-pr --formulae --tap=$GITHUB_REPOSITORY

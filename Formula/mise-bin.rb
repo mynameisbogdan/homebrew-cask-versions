@@ -4,13 +4,6 @@ class MiseBin < Formula
   version "2026.12.15"
   license "MIT"
 
-  livecheck do
-    url :stable
-    strategy :github_latest
-  end
-
-  uses_from_macos "bzip2"
-
   on_macos do
     on_intel do
       url "https://github.com/jdx/mise/releases/download/v#{version}/mise-v#{version}-macos-x64.tar.xz"
@@ -23,7 +16,17 @@ class MiseBin < Formula
     end
   end
 
+  livecheck do
+    url :stable
+    strategy :github_latest
+  end
+
+  uses_from_macos "bzip2"
+
   conflicts_with "mise", because: "both install a 'mise' executable"
+  
+  # downloads crates during install and binaries in the test
+  deny_network_access! :postinstall
 
   def install
     libexec.install Dir["*"]
